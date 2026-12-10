@@ -50,7 +50,7 @@ Each line has a credit-note button, because a phone number keyboard has no minus
 page refuses to mix a positive line with a negative one instead of showing a total that means
 nothing.
 
-<!-- LIVE_URL: added in a follow-up commit once the page is serving -->
+Live: <https://hamza44ahmed55.github.io/03-invoice-totals/>
 
 ## Tests
 
