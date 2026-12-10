@@ -1,0 +1,29 @@
+{
+  "invoice_discount": "0.00",
+  "lines": [
+    {
+      "description": "UI/UX design - company website redesign (March)",
+      "quantity": "1",
+      "unit_price": "8000.00",
+      "discount_percent": "0",
+      "vat_rate": 14,
+      "withholding_kind": "services"
+    },
+    {
+      "description": "Web development - 40 hours at EGP 500/hour",
+      "quantity": "40",
+      "unit_price": "500.00",
+      "discount_percent": "10",
+      "vat_rate": 14,
+      "withholding_kind": "services"
+    },
+    {
+      "description": "Hosting and domain renewal (annual plan)",
+      "quantity": "1",
+      "unit_price": "3000.00",
+      "discount_percent": "0",
+      "vat_rate": 14,
+      "withholding_kind": "supplies"
+    }
+  ]
+}
