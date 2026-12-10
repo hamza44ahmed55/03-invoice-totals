@@ -1,0 +1,302 @@
+[
+ {
+  "name": "worked_example",
+  "rows": [
+   {
+    "qty": "1",
+    "price": "10000",
+    "disc": "0",
+    "vat": "14",
+    "wh": "services"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "10000.00",
+   "discount": "0.00",
+   "net": "10000.00",
+   "vat": "1400.00",
+   "total": "11400.00",
+   "withholding": "300.00",
+   "receive": "11100.00",
+   "by_kind": {
+    "services": "300.00"
+   }
+  }
+ },
+ {
+  "name": "service_at_threshold",
+  "rows": [
+   {
+    "qty": "1",
+    "price": "300.00",
+    "disc": "0",
+    "vat": "14",
+    "wh": "services"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "300.00",
+   "discount": "0.00",
+   "net": "300.00",
+   "vat": "42.00",
+   "total": "342.00",
+   "withholding": "0.00",
+   "receive": "342.00",
+   "by_kind": {}
+  }
+ },
+ {
+  "name": "service_above_threshold",
+  "rows": [
+   {
+    "qty": "1",
+    "price": "300.01",
+    "disc": "0",
+    "vat": "14",
+    "wh": "services"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "300.01",
+   "discount": "0.00",
+   "net": "300.01",
+   "vat": "42.00",
+   "total": "342.01",
+   "withholding": "9.00",
+   "receive": "333.01",
+   "by_kind": {
+    "services": "9.00"
+   }
+  }
+ },
+ {
+  "name": "commission_at_threshold",
+  "rows": [
+   {
+    "qty": "1",
+    "price": "100.00",
+    "disc": "0",
+    "vat": "14",
+    "wh": "commission"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "100.00",
+   "discount": "0.00",
+   "net": "100.00",
+   "vat": "14.00",
+   "total": "114.00",
+   "withholding": "0.00",
+   "receive": "114.00",
+   "by_kind": {}
+  }
+ },
+ {
+  "name": "commission_above_threshold",
+  "rows": [
+   {
+    "qty": "1",
+    "price": "100.01",
+    "disc": "0",
+    "vat": "14",
+    "wh": "commission"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "100.01",
+   "discount": "0.00",
+   "net": "100.01",
+   "vat": "14.00",
+   "total": "114.01",
+   "withholding": "5.00",
+   "receive": "109.01",
+   "by_kind": {
+    "commission": "5.00"
+   }
+  }
+ },
+ {
+  "name": "fractional_quantity",
+  "rows": [
+   {
+    "qty": "1.5",
+    "price": "333.33",
+    "disc": "0",
+    "vat": "14",
+    "wh": "services"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "500.00",
+   "discount": "0.00",
+   "net": "500.00",
+   "vat": "70.00",
+   "total": "570.00",
+   "withholding": "15.00",
+   "receive": "555.00",
+   "by_kind": {
+    "services": "15.00"
+   }
+  }
+ },
+ {
+  "name": "awkward_allocation",
+  "rows": [
+   {
+    "qty": "1",
+    "price": "33.33",
+    "disc": "0",
+    "vat": "14",
+    "wh": "none"
+   },
+   {
+    "qty": "1",
+    "price": "33.33",
+    "disc": "0",
+    "vat": "14",
+    "wh": "none"
+   },
+   {
+    "qty": "1",
+    "price": "33.34",
+    "disc": "0",
+    "vat": "14",
+    "wh": "none"
+   }
+  ],
+  "invoice_discount": "100.00",
+  "expect": {
+   "subtotal": "100.00",
+   "discount": "100.00",
+   "net": "0.00",
+   "vat": "0.00",
+   "total": "0.00",
+   "withholding": "0.00",
+   "receive": "0.00",
+   "by_kind": {}
+  }
+ },
+ {
+  "name": "line_discount",
+  "rows": [
+   {
+    "qty": "1",
+    "price": "3000",
+    "disc": "10",
+    "vat": "14",
+    "wh": "services"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "3000.00",
+   "discount": "300.00",
+   "net": "2700.00",
+   "vat": "378.00",
+   "total": "3078.00",
+   "withholding": "81.00",
+   "receive": "2997.00",
+   "by_kind": {
+    "services": "81.00"
+   }
+  }
+ },
+ {
+  "name": "zero_vat",
+  "rows": [
+   {
+    "qty": "1",
+    "price": "5000",
+    "disc": "0",
+    "vat": "0",
+    "wh": "none"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "5000.00",
+   "discount": "0.00",
+   "net": "5000.00",
+   "vat": "0.00",
+   "total": "5000.00",
+   "withholding": "0.00",
+   "receive": "5000.00",
+   "by_kind": {}
+  }
+ },
+ {
+  "name": "credit_note",
+  "rows": [
+   {
+    "qty": "-1",
+    "price": "10000",
+    "disc": "0",
+    "vat": "14",
+    "wh": "services"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "-10000.00",
+   "discount": "0.00",
+   "net": "-10000.00",
+   "vat": "-1400.00",
+   "total": "-11400.00",
+   "withholding": "0.00",
+   "receive": "-11400.00",
+   "by_kind": {}
+  }
+ },
+ {
+  "name": "half_piastre_price_x2",
+  "rows": [
+   {
+    "qty": "2",
+    "price": "0.005",
+    "disc": "0",
+    "vat": "0",
+    "wh": "none"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "0.01",
+   "discount": "0.00",
+   "net": "0.01",
+   "vat": "0.00",
+   "total": "0.01",
+   "withholding": "0.00",
+   "receive": "0.01",
+   "by_kind": {}
+  }
+ },
+ {
+  "name": "three_decimal_price_x3",
+  "rows": [
+   {
+    "qty": "3",
+    "price": "0.333",
+    "disc": "0",
+    "vat": "14",
+    "wh": "supplies"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "1.00",
+   "discount": "0.00",
+   "net": "1.00",
+   "vat": "0.14",
+   "total": "1.14",
+   "withholding": "0.00",
+   "receive": "1.14",
+   "by_kind": {}
+  }
+ }
+]
