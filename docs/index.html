@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الفاتورة</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: #f3f4f6; color: #111827;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+    font-size: 16px; line-height: 1.5; overflow-x: hidden;
+  }
+  main { max-width: 520px; margin: 0 auto; padding: 16px 14px 32px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  h1 { font-size: 1.35rem; margin: 0; }
+  button, input, select { font: inherit; color: inherit; }
+  .lang-btn {
+    border: 1px solid #d1d5db; background: #fff; border-radius: 999px;
+    padding: 6px 14px; cursor: pointer; flex-shrink: 0;
+  }
+  .card {
+    background: #fff; border-radius: 14px; padding: 14px;
+    margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06);
+  }
+  .row-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .row-title { font-weight: 600; color: #6b7280; font-size: .9rem; }
+  .row-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .credit-btn {
+    border: 1px solid #d1d5db; background: #fff; border-radius: 8px;
+    padding: 6px 12px; cursor: pointer; font-size: .9rem;
+  }
+  .credit-btn[aria-pressed="true"] { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+  .remove-btn {
+    border: none; background: #fee2e2; color: #b91c1c; border-radius: 8px;
+    padding: 6px 12px; cursor: pointer; font-size: .9rem;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .full { grid-column: 1 / -1; }
+  label { display: block; min-width: 0; }
+  label span { display: block; font-size: .85rem; color: #4b5563; margin-bottom: 4px; }
+  input, select {
+    width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #d1d5db;
+    border-radius: 10px; background: #fff; font-size: 1rem;
+  }
+  input:focus, select:focus { outline: 2px solid #2563eb; outline-offset: 0; border-color: #2563eb; }
+  input.num { direction: ltr; text-align: start; }
+  [dir="rtl"] input.num { text-align: right; }
+  .add-btn {
+    width: 100%; padding: 12px; border: 2px dashed #93c5fd; background: #eff6ff;
+    color: #1d4ed8; border-radius: 12px; cursor: pointer; font-weight: 600; margin-bottom: 12px;
+  }
+  .warn { color: #b91c1c; font-size: .9rem; margin: 6px 0 0; min-height: 0; }
+  .warn:empty { display: none; }
+  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; }
+  .line + .line { border-top: 1px solid #f3f4f6; }
+  .line .label { color: #4b5563; }
+  .line .value { font-weight: 600; font-size: 1.1rem; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+  .line.sub .label { padding-inline-start: 14px; font-size: .9rem; }
+  .line.sub .value { font-size: .95rem; font-weight: 500; color: #6b7280; }
+  .line.strong .value { font-size: 1.25rem; }
+  .receive {
+    margin-top: 12px; padding: 16px; border-radius: 12px;
+    background: #ecfdf5; border: 2px solid #10b981; text-align: center;
+  }
+  .receive .label { color: #065f46; font-weight: 600; }
+  .receive .value {
+    display: block; font-size: 2.1rem; font-weight: 800; color: #065f46;
+    direction: ltr; unicode-bidi: isolate; word-break: break-word;
+  }
+  .stale { opacity: .55; }
+  .note { font-size: .9rem; color: #374151; }
+  .note p { margin: 0 0 8px; }
+  .note p:last-child { margin: 0; }
+  .badge {
+    text-align: center; font-size: .8rem; color: #6b7280; margin-top: 18px;
+  }
+  .badge span { background: #e5e7eb; border-radius: 999px; padding: 4px 12px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 data-i18n="title">حاسبة الفاتورة</h1>
+    <button type="button" class="lang-btn" id="lang-btn">English</button>
+  </header>
+
+  <div id="rows"></div>
+  <button type="button" class="add-btn" id="add-row" data-i18n="addRow">+ إضافة بند</button>
+
+  <section class="card">
+    <label>
+      <span data-i18n="invoiceDiscount">خصم على الفاتورة (ج.م)</span>
+      <input class="num" id="invoice-discount" inputmode="decimal" autocomplete="off" placeholder="0.00">
+    </label>
+    <p class="warn" id="discount-warn" role="alert"></p>
+  </section>
+
+  <section class="card" id="totals" aria-live="polite"></section>
+
+  <section class="card note">
+    <p data-i18n="noteTax"></p>
+    <p data-i18n="notePrivacy"></p>
+  </section>
+
+  <div class="badge"><span>المشروع 3 من 100</span></div>
+</main>
+<script src="invoice.js"></script>
+</body>
+</html>
