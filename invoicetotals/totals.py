@@ -14,11 +14,18 @@ from .money import HUNDRED, ZERO, decimal_input, money, precision_for
 
 VAT_RATES = frozenset((0, 10, 14))
 # kind -> (rate, minimum taxable net in EGP)
+# Article 59 of the Income Tax Law (91/2005) withholds from every amount above
+# EGP 300 paid as commission, brokerage, or consideration for purchases,
+# supplies, contracting or services; the rates come from the Minister of Finance
+# decree issued under it. Article 70 withholds 5% from every amount above EGP 100
+# paid to the non-commercial professions it designates. Which category a given
+# invoice falls in is the user's call, not this module's.
 WITHHOLDING_RULES = {
     "none": (ZERO, ZERO),
     "supplies": (Decimal("0.01"), Decimal("300.00")),
     "services": (Decimal("0.03"), Decimal("300.00")),
-    "commission": (Decimal("0.05"), Decimal("100.00")),
+    "commission": (Decimal("0.05"), Decimal("300.00")),
+    "professions": (Decimal("0.05"), Decimal("100.00")),
 }
 
 

@@ -3,13 +3,17 @@
 // ---------- Integer money math (BigInt piastres, never floats) ----------
 
 const VAT_RATES = ["14", "10", "0"];
+// Article 59 withholds above 300 EGP for commission, brokerage, purchases,
+// supplies, contracting and services. Article 70 withholds 5% above 100 EGP for
+// the non-commercial professions it designates.
 const WITHHOLDING = {
   none: { percent: 0n, threshold: 0n },
-  supplies: { percent: 1n, threshold: 30000n },   // 300 EGP
-  services: { percent: 3n, threshold: 30000n },   // 300 EGP
-  commission: { percent: 5n, threshold: 10000n }, // 100 EGP
+  supplies: { percent: 1n, threshold: 30000n },    // 300 EGP
+  services: { percent: 3n, threshold: 30000n },    // 300 EGP
+  commission: { percent: 5n, threshold: 30000n },  // 300 EGP
+  professions: { percent: 5n, threshold: 10000n }, // 100 EGP
 };
-const WITHHOLDING_KINDS = ["none", "supplies", "services", "commission"];
+const WITHHOLDING_KINDS = ["none", "supplies", "services", "commission", "professions"];
 
 // Round half up of a / b for non-negative a and positive b:
 // floor((2a + b) / 2b) equals floor(a/b + 1/2).
@@ -105,7 +109,7 @@ function computeInvoice(rows, invoiceDiscountText) {
   const totals = {
     subtotal: 0n, discount: invoiceDiscount, net: 0n, vat: 0n,
     total: 0n, withholding: 0n, receive: 0n,
-    byKind: { supplies: 0n, services: 0n, commission: 0n },
+    byKind: { supplies: 0n, services: 0n, commission: 0n, professions: 0n },
   };
   bases.forEach((b, i) => {
     const net = b.net - shares[i];
@@ -150,14 +154,14 @@ const TEXT = {
     desc: "الوصف", qty: "الكمية",
     price: "سعر الوحدة (ج.م)", disc: "خصم ٪", vat: "ضريبة القيمة المضافة",
     wh: "الخصم من المنبع",
-    whOptions: { none: "بدون", supplies: "توريدات 1٪", services: "خدمات 3٪", commission: "عمولة 5٪" },
+    whOptions: { none: "بدون", supplies: "توريدات 1٪", services: "خدمات 3٪", commission: "عمولة 5٪", professions: "مهنة غير تجارية 5٪" },
     pct: "٪",
     subtotal: "الإجمالي قبل الخصم", discountTotal: "إجمالي الخصومات", net: "الصافي",
     vatTotal: "ضريبة القيمة المضافة", total: "إجمالي الفاتورة",
     whTotal: "الخصم من المنبع", receive: "المبلغ الذي ستستلمه",
-    kinds: { supplies: "توريدات", services: "خدمات", commission: "عمولة" },
+    kinds: { supplies: "توريدات", services: "خدمات", commission: "عمولة", professions: "مهنة غير تجارية" },
     tooBig: (max) => "خصم الفاتورة أكبر من صافي البنود (" + max + "). المعروض هو آخر نتيجة صحيحة.",
-    noteTax: "المبلغ المخصوم من المنبع ليس خسارة، بل دفعة مقدمة من ضريبة الدخل الخاصة بك تُخصم عند تقديم إقرارك. النسب المستخدمة افتراضية، فتأكد منها مع محاسبك.",
+    noteTax: "المبلغ المخصوم من المنبع ليس خسارة، بل دفعة مقدمة من ضريبة الدخل الخاصة بك تُخصم عند تقديم إقرارك. المثال المعروض توضيحي: النسبة والفئة الضريبية يحددهما محاسبك، والبرنامج لا يفترض فئة من عنده.",
     notePrivacy: "لا يُرسل أي شيء إلى أي مكان؛ كل الحسابات تتم داخل الصفحة.",
   },
   en: {
@@ -167,14 +171,14 @@ const TEXT = {
     mixedSigns: "A credit note cannot mix positive and negative lines. Make every line negative to issue one.",
     desc: "Description", qty: "Quantity",
     price: "Unit price (EGP)", disc: "Discount %", vat: "VAT", wh: "Withholding",
-    whOptions: { none: "None", supplies: "Supplies 1%", services: "Services 3%", commission: "Commission 5%" },
+    whOptions: { none: "None", supplies: "Supplies 1%", services: "Services 3%", commission: "Commission 5%", professions: "Non-commercial profession 5%" },
     pct: "%",
     subtotal: "Subtotal", discountTotal: "Total discounts", net: "Net",
     vatTotal: "VAT", total: "Invoice total",
     whTotal: "Withholding tax", receive: "You will receive",
-    kinds: { supplies: "Supplies", services: "Services", commission: "Commission" },
+    kinds: { supplies: "Supplies", services: "Services", commission: "Commission", professions: "Non-commercial profession" },
     tooBig: (max) => "Invoice discount is larger than the lines' net (" + max + "). Showing the last valid totals.",
-    noteTax: "المبلغ المخصوم من المنبع ليس خسارة، بل دفعة مقدمة من ضريبة الدخل الخاصة بك. النسب افتراضية، فتأكد منها مع محاسبك. (Withholding is an advance on your income tax, not a loss; rates are defaults to confirm with an accountant.)",
+    noteTax: "Withholding is an advance on your income tax, not a loss. The example on this page is illustrative: your rate and your category are your accountant's call, and this page assumes no category of its own.",
     notePrivacy: "Nothing is sent anywhere; everything happens in this page.",
   },
 };

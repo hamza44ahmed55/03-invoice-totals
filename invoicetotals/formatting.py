@@ -47,11 +47,13 @@ KIND_LABELS: dict[str, dict[str, str]] = {
         "services": "Withholding (services)",
         "supplies": "Withholding (supplies)",
         "commission": "Withholding (commission)",
+        "professions": "Withholding (profession, art. 70)",
     },
     "ar": {
         "services": "خصم تحت حساب الضريبة (خدمات)",
         "supplies": "خصم تحت حساب الضريبة (توريدات)",
         "commission": "خصم تحت حساب الضريبة (عمولة)",
+        "professions": "خصم تحت حساب الضريبة (مهنة غير تجارية)",
     },
 }
 
