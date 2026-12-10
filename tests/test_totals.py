@@ -38,12 +38,26 @@ class TotalsTests(unittest.TestCase):
         self.assertEqual(result["withholding_total"], D("0.00"))
 
     def test_commission_just_above_threshold(self):
-        result = compute(Invoice([line("100.01", kind="commission")]))
-        self.assertEqual(result["withholding_total"], D("5.00"))
+        # Article 59 puts commission in the same above-300 group as supplies and services.
+        result = compute(Invoice([line("300.01", kind="commission")]))
+        self.assertEqual(result["withholding_total"], D("15.00"))
 
     def test_commission_at_threshold_is_not_withheld(self):
-        result = compute(Invoice([line("100.00", kind="commission")]))
+        result = compute(Invoice([line("300.00", kind="commission")]))
         self.assertEqual(result["withholding_total"], D("0.00"))
+
+    def test_profession_just_above_threshold(self):
+        # Article 70: 5% above 100 EGP for the non-commercial professions.
+        result = compute(Invoice([line("100.01", kind="professions")]))
+        self.assertEqual(result["withholding_total"], D("5.00"))
+
+    def test_profession_at_threshold_is_not_withheld(self):
+        result = compute(Invoice([line("100.00", kind="professions")]))
+        self.assertEqual(result["withholding_total"], D("0.00"))
+
+    def test_profession_between_the_two_thresholds_is_withheld(self):
+        result = compute(Invoice([line("250.00", kind="professions")]))
+        self.assertEqual(result["withholding_total"], D("12.50"))
 
     def test_fractional_quantity_rounds_gross(self):
         result = compute(Invoice([line("10.01", quantity="0.5")]))
@@ -118,19 +132,21 @@ class TotalsTests(unittest.TestCase):
         result = compute(Invoice([
             line("300.01", kind="supplies"),
             line("300.01", kind="services"),
-            line("100.01", kind="commission"),
+            line("300.01", kind="commission"),
+            line("100.01", kind="professions"),
             line("1000"),
         ]))
         self.assertEqual(result["withholding_by_kind"], {
             "none": D("0.00"),
             "supplies": D("3.00"),
             "services": D("9.00"),
-            "commission": D("5.00"),
+            "commission": D("15.00"),
+            "professions": D("5.00"),
         })
-        self.assertEqual(result["withholding_total"], D("17.00"))
+        self.assertEqual(result["withholding_total"], D("32.00"))
 
     def test_withholding_rounds_half_up(self):
-        result = compute(Invoice([line("100.10", kind="commission")]))
+        result = compute(Invoice([line("100.10", kind="professions")]))
         self.assertEqual(result["withholding_total"], D("5.01"))
 
     def test_credit_note(self):
@@ -246,7 +262,7 @@ class TotalsTests(unittest.TestCase):
                 for child in value:
                     check(child)
 
-        check(compute(Invoice([line("100.007", kind="commission")], D("0.002"))))
+        check(compute(Invoice([line("100.007", kind="professions")], D("0.002"))))
 
     def test_caller_precision_and_rounding_do_not_change_results(self):
         with localcontext() as ctx:
