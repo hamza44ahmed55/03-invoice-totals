@@ -77,10 +77,58 @@
   "rows": [
    {
     "qty": "1",
-    "price": "100.00",
+    "price": "300.00",
     "disc": "0",
     "vat": "14",
     "wh": "commission"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "300.00",
+   "discount": "0.00",
+   "net": "300.00",
+   "vat": "42.00",
+   "total": "342.00",
+   "withholding": "0.00",
+   "receive": "342.00",
+   "by_kind": {}
+  }
+ },
+ {
+  "name": "commission_above_threshold",
+  "rows": [
+   {
+    "qty": "1",
+    "price": "300.01",
+    "disc": "0",
+    "vat": "14",
+    "wh": "commission"
+   }
+  ],
+  "invoice_discount": "0",
+  "expect": {
+   "subtotal": "300.01",
+   "discount": "0.00",
+   "net": "300.01",
+   "vat": "42.00",
+   "total": "342.01",
+   "withholding": "15.00",
+   "receive": "327.01",
+   "by_kind": {
+    "commission": "15.00"
+   }
+  }
+ },
+ {
+  "name": "profession_at_threshold",
+  "rows": [
+   {
+    "qty": "1",
+    "price": "100.00",
+    "disc": "0",
+    "vat": "14",
+    "wh": "professions"
    }
   ],
   "invoice_discount": "0",
@@ -96,14 +144,14 @@
   }
  },
  {
-  "name": "commission_above_threshold",
+  "name": "profession_above_threshold",
   "rows": [
    {
     "qty": "1",
     "price": "100.01",
     "disc": "0",
     "vat": "14",
-    "wh": "commission"
+    "wh": "professions"
    }
   ],
   "invoice_discount": "0",
@@ -116,7 +164,7 @@
    "withholding": "5.00",
    "receive": "109.01",
    "by_kind": {
-    "commission": "5.00"
+    "professions": "5.00"
    }
   }
  },
